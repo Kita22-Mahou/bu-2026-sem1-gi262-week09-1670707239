@@ -17,17 +17,17 @@ public class UILineRenderer : MaskableGraphic
         if (points == null || points.Length < 1)
             return;
 
-        // **à¸ˆà¸¸à¸”à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¹ƒà¸«à¸¡à¹ˆ:** à¹ƒà¸Šà¹‰à¸•à¸³à¹à¸«à¸™à¹ˆà¸‡à¸‚à¸­à¸‡ GameObject à¸—à¸µà¹ˆà¸ªà¸„à¸£à¸´à¸›à¸•à¹Œà¸™à¸µà¹‰à¹à¸™à¸šà¸­à¸¢à¸¹à¹ˆ
+        // **¨Ø´àÃÔèÁµé¹ãËÁè:** ãªéµÓáË¹è§¢Í§ GameObject ·ÕèÊ¤ÃÔ»µì¹Õéá¹ºÍÂÙè
         Vector3 startPoint = transform.position;
 
-        // **à¸ªà¸£à¹‰à¸²à¸‡ Vertex Template à¸ªà¸³à¸«à¸£à¸±à¸š Beveled Edges (à¸–à¹‰à¸²à¸¡à¸µ)**
-        // à¹€à¸™à¸·à¹ˆà¸­à¸‡à¸ˆà¸²à¸à¹‚à¸„à¸£à¸‡à¸ªà¸£à¹‰à¸²à¸‡à¸à¸²à¸£à¸§à¸²à¸”à¹€à¸›à¸¥à¸µà¹ˆà¸¢à¸™à¹„à¸› (à¸ˆà¸²à¸à¸ˆà¸¸à¸”à¹€à¸”à¸µà¸¢à¸§à¹„à¸›à¸¢à¸±à¸‡à¸«à¸¥à¸²à¸¢à¸ˆà¸¸à¸”)
-        // Logic à¸à¸²à¸£à¸ªà¸£à¹‰à¸²à¸‡ Beveled Edges à¹à¸šà¸šà¹€à¸”à¸´à¸¡à¸­à¸²à¸ˆà¸•à¹‰à¸­à¸‡à¸›à¸£à¸±à¸šà¸›à¸£à¸¸à¸‡
-        // à¹ƒà¸™à¹‚à¸„à¹‰à¸”à¹ƒà¸«à¸¡à¹ˆà¸™à¸µà¹‰ à¸ˆà¸°à¸§à¸²à¸”à¹€à¸ªà¹‰à¸™à¸ˆà¸²à¸ startPoint à¹„à¸›à¸¢à¸±à¸‡à¸ˆà¸¸à¸”à¹à¸£à¸à¹ƒà¸™ points[0]
-        // à¸ˆà¸²à¸à¸™à¸±à¹‰à¸™à¸§à¸²à¸”à¹€à¸ªà¹‰à¸™à¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡ points[i] à¸à¸±à¸š points[i+1] (à¸–à¹‰à¸²à¸¡à¸µ) 
+        // **ÊÃéÒ§ Vertex Template ÊÓËÃÑº Beveled Edges (¶éÒÁÕ)**
+        // à¹×èÍ§¨Ò¡â¤Ã§ÊÃéÒ§¡ÒÃÇÒ´à»ÅÕèÂ¹ä» (¨Ò¡¨Ø´à´ÕÂÇä»ÂÑ§ËÅÒÂ¨Ø´)
+        // Logic ¡ÒÃÊÃéÒ§ Beveled Edges áººà´ÔÁÍÒ¨µéÍ§»ÃÑº»ÃØ§
+        // ã¹â¤é´ãËÁè¹Õé ¨ĞÇÒ´àÊé¹¨Ò¡ startPoint ä»ÂÑ§¨Ø´áÃ¡ã¹ points[0]
+        // ¨Ò¡¹Ñé¹ÇÒ´àÊé¹ÃĞËÇèÒ§ points[i] ¡Ñº points[i+1] (¶éÒÁÕ) 
 
         // *******************************************************************
-        // ********* 1. à¸ªà¸£à¹‰à¸²à¸‡ Segment à¹à¸£à¸: à¸ˆà¸²à¸ transform.position à¹„à¸›à¸¢à¸±à¸‡ points[0] *********
+        // ********* 1. ÊÃéÒ§ Segment áÃ¡: ¨Ò¡ transform.position ä»ÂÑ§ points[0] *********
         // *******************************************************************
         CreateLineSegment(startPoint, points[0].position, vh);
 
@@ -39,30 +39,30 @@ public class UILineRenderer : MaskableGraphic
 
 
         // *******************************************************************
-        // ********* 2. à¸ªà¸£à¹‰à¸²à¸‡ Segment à¸–à¸±à¸”à¹„à¸›: à¸ˆà¸²à¸ points[i] à¹„à¸›à¸¢à¸±à¸‡ points[i+1] *********
+        // ********* 2. ÊÃéÒ§ Segment ¶Ñ´ä»: ¨Ò¡ points[i] ä»ÂÑ§ points[i+1] *********
         // *******************************************************************
         for (int i = 0; i < points.Length - 1; i++)
         {
             Vector3 p1 = points[i].position;
             Vector3 p2 = points[i + 1].position;
 
-            // à¸ªà¸£à¹‰à¸²à¸‡ segment à¸£à¸°à¸«à¸§à¹ˆà¸²à¸‡ points[i] à¹à¸¥à¸° points[i+1]
+            // ÊÃéÒ§ segment ÃĞËÇèÒ§ points[i] áÅĞ points[i+1]
             CreateLineSegment(p1, p2, vh);
 
-            // à¸„à¸³à¸™à¸§à¸“ Index à¸ªà¸³à¸«à¸£à¸±à¸š Segment à¹ƒà¸«à¸¡à¹ˆ (à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸—à¸µà¹ˆ Segment 1)
-            // Index à¸ªà¸³à¸«à¸£à¸±à¸š Segment 1 à¸ˆà¸°à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸—à¸µà¹ˆ vh.currentVertCount à¸à¹ˆà¸­à¸™à¹€à¸£à¸µà¸¢à¸ CreateLineSegment
-            // à¹€à¸™à¸·à¹ˆà¸­à¸‡à¸ˆà¸²à¸ vh.currentVertCount à¸ˆà¸°à¹€à¸—à¹ˆà¸²à¸à¸±à¸š 5 à¸«à¸¥à¸±à¸‡ Segment à¹à¸£à¸à¸–à¸¹à¸à¸ªà¸£à¹‰à¸²à¸‡
+            // ¤Ó¹Ç³ Index ÊÓËÃÑº Segment ãËÁè (àÃÔèÁµé¹·Õè Segment 1)
+            // Index ÊÓËÃÑº Segment 1 ¨ĞàÃÔèÁµé¹·Õè vh.currentVertCount ¡èÍ¹àÃÕÂ¡ CreateLineSegment
+            // à¹×èÍ§¨Ò¡ vh.currentVertCount ¨Ğà·èÒ¡Ñº 5 ËÅÑ§ Segment áÃ¡¶Ù¡ÊÃéÒ§
 
-            index = (i + 1) * 5; // Index à¸ªà¸³à¸«à¸£à¸±à¸š Segment à¸—à¸µà¹ˆ i+1 (à¹€à¸£à¸´à¹ˆà¸¡à¸•à¹‰à¸™à¸—à¸µà¹ˆ 5, 10, 15, ...)
+            index = (i + 1) * 5; // Index ÊÓËÃÑº Segment ·Õè i+1 (àÃÔèÁµé¹·Õè 5, 10, 15, ...)
 
             // Add the line segment to the triangles array
             vh.AddTriangle(index, index + 1, index + 3);
             vh.AddTriangle(index + 3, index + 2, index);
 
             // These two triangles create the beveled edges
-            // à¹‚à¸„à¹‰à¸”à¹€à¸”à¸´à¸¡à¸ªà¸³à¸«à¸£à¸±à¸š Beveled Edges à¸¢à¸±à¸‡à¸„à¸‡à¹ƒà¸Šà¹‰à¹„à¸”à¹‰à¹€à¸à¸£à¸²à¸°à¸¡à¸±à¸™à¹ƒà¸Šà¹‰ index à¸‚à¸­à¸‡ Segment à¸—à¸µà¹ˆà¹à¸¥à¹‰à¸§ (index - 5)
-            // à¸ªà¸³à¸«à¸£à¸±à¸š Segment à¹à¸£à¸ (i=0) à¸ˆà¸°à¹€à¸Šà¸·à¹ˆà¸­à¸¡à¸•à¹ˆà¸­ Segment 0 à¸à¸±à¸š Segment 1
-            if (i >= 0) // i = 0 à¸„à¸·à¸­ Segment à¸—à¸µà¹ˆ 1 (à¹€à¸Šà¸·à¹ˆà¸­à¸¡ Segment 0)
+            // â¤é´à´ÔÁÊÓËÃÑº Beveled Edges ÂÑ§¤§ãªéä´éà¾ÃÒĞÁÑ¹ãªé index ¢Í§ Segment ·ÕèáÅéÇ (index - 5)
+            // ÊÓËÃÑº Segment áÃ¡ (i=0) ¨Ğàª×èÍÁµèÍ Segment 0 ¡Ñº Segment 1
+            if (i >= 0) // i = 0 ¤×Í Segment ·Õè 1 (àª×èÍÁ Segment 0)
             {
                 vh.AddTriangle(index, index - 1, index - 3);
                 vh.AddTriangle(index + 1, index - 1, index - 2);
@@ -78,7 +78,7 @@ public class UILineRenderer : MaskableGraphic
     /// <param name="vh">The vertex helper that the segment is added to</param>
     private void CreateLineSegment(Vector3 point1, Vector3 point2, VertexHelper vh)
     {
-        // à¸à¸²à¸£à¸—à¸³à¸‡à¸²à¸™à¸ à¸²à¸¢à¹ƒà¸™à¸¢à¸±à¸‡à¸„à¸‡à¹€à¸«à¸¡à¸·à¸­à¸™à¹€à¸”à¸´à¸¡ à¹€à¸à¸£à¸²à¸°à¸ˆà¸¸à¸”à¸›à¸£à¸°à¸ªà¸‡à¸„à¹Œà¸„à¸·à¸­à¸à¸²à¸£à¸ªà¸£à¹‰à¸²à¸‡ segment à¸ˆà¸²à¸ 2 à¸ˆà¸¸à¸”à¸—à¸µà¹ˆà¹ƒà¸«à¹‰à¸¡à¸²
+        // ¡ÒÃ·Ó§Ò¹ÀÒÂã¹ÂÑ§¤§àËÁ×Í¹à´ÔÁ à¾ÃÒĞ¨Ø´»ÃĞÊ§¤ì¤×Í¡ÒÃÊÃéÒ§ segment ¨Ò¡ 2 ¨Ø´·ÕèãËéÁÒ
         Vector3 offset = center ? (rectTransform.sizeDelta / 2) : Vector2.zero;
 
         // Create vertex template

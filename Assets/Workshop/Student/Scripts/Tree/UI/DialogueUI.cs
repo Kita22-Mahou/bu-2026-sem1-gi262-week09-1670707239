@@ -10,11 +10,11 @@ public class DialogueUI : MonoBehaviour
     public GameObject dialoguePanel;
     public TextMeshProUGUI npcText;
     public Transform choiceContainer;
-    public Button choiceButtonPrefab; // ‡∏•‡∏≤‡∏Å Prefab ‡∏õ‡∏∏‡πà‡∏°‡∏ï‡∏±‡∏ß‡πÄ‡∏•‡∏∑‡∏≠‡∏Å‡∏°‡∏≤‡πÉ‡∏™‡πà
+    public Button choiceButtonPrefab; // ≈“° Prefab ªÿË¡µ—«‡≈◊Õ°¡“„ Ë
     public GameObject closeButtonDialogue;
     private DialogueSequen InterractNpcSequen;
 
-    // ‡πÄ‡∏Å‡πá‡∏ö‡∏õ‡∏∏‡πà‡∏°‡∏ó‡∏µ‡πà‡∏ñ‡∏π‡∏Å‡∏™‡∏£‡πâ‡∏≤‡∏á‡∏Ç‡∏∂‡πâ‡∏ô ‡πÄ‡∏û‡∏∑‡πà‡∏≠‡∏ô‡∏≥‡πÑ‡∏õ‡∏ó‡∏≥‡∏•‡∏≤‡∏¢/‡∏ã‡πà‡∏≠‡∏ô‡πÉ‡∏ô‡∏†‡∏≤‡∏¢‡∏´‡∏•‡∏±‡∏á
+    // ‡°Á∫ªÿË¡∑’Ë∂Ÿ° √È“ß¢÷Èπ ‡æ◊ËÕπ”‰ª∑”≈“¬/´ËÕπ„π¿“¬À≈—ß
     private List<Button> activeButtons = new List<Button>();
 
     public void Setup(DialogueSequen sequen)
@@ -31,13 +31,13 @@ public class DialogueUI : MonoBehaviour
     {
         InterractNpcSequen.currentNode = node;
 
-        // 1. ‡πÅ‡∏™‡∏î‡∏á‡∏Ç‡πâ‡∏≠‡∏Ñ‡∏ß‡∏≤‡∏°‡∏Ç‡∏≠‡∏á NPC
+        // 1. · ¥ß¢ÈÕ§«“¡¢Õß NPC
         npcText.text = node.text;
 
-        // 2. ‡∏•‡πâ‡∏≤‡∏á‡∏õ‡∏∏‡πà‡∏°‡∏ï‡∏±‡∏ß‡πÄ‡∏•‡∏∑‡∏≠‡∏Å‡πÄ‡∏Å‡πà‡∏≤
+        // 2. ≈È“ßªÿË¡µ—«‡≈◊Õ°‡°Ë“
         ClearChoices();
 
-        // 3. ‡∏™‡∏£‡πâ‡∏≤‡∏á‡∏õ‡∏∏‡πà‡∏°‡∏ï‡∏±‡∏ß‡πÄ‡∏•‡∏∑‡∏≠‡∏Å‡πÉ‡∏´‡∏°‡πà‡∏ï‡∏≤‡∏° nexts
+        // 3.  √È“ßªÿË¡µ—«‡≈◊Õ°„À¡Ëµ“¡ nexts
         var choices = new List<string>(node.nexts.Keys);
         for (int i = 0; i < choices.Count; i++)
         {
@@ -50,11 +50,11 @@ public class DialogueUI : MonoBehaviour
     {
         Button newButton = Instantiate(choiceButtonPrefab, choiceContainer);
 
-        // ‡∏ï‡∏±‡πâ‡∏á‡∏Ñ‡πà‡∏≤‡∏Ç‡πâ‡∏≠‡∏Ñ‡∏ß‡∏≤‡∏°‡∏ö‡∏ô‡∏õ‡∏∏‡πà‡∏°
+        // µ—Èß§Ë“¢ÈÕ§«“¡∫πªÿË¡
         newButton.GetComponentInChildren<TextMeshProUGUI>().text = text;
 
-        // ‡πÄ‡∏û‡∏¥‡πà‡∏° Listener ‡πÄ‡∏°‡∏∑‡πà‡∏≠‡∏Å‡∏î‡∏õ‡∏∏‡πà‡∏°
-        // ‡πÉ‡∏ä‡πâ Lambda Expression ‡πÄ‡∏û‡∏∑‡πà‡∏≠‡∏™‡πà‡∏á index ‡∏Å‡∏•‡∏±‡∏ö‡πÑ‡∏õ‡πÉ‡∏´‡πâ DialogueManager
+        // ‡æ‘Ë¡ Listener ‡¡◊ËÕ°¥ªÿË¡
+        // „™È Lambda Expression ‡æ◊ËÕ Ëß index °≈—∫‰ª„ÀÈ DialogueManager
         newButton.onClick.AddListener(() => OnChoiceSelected(index));
 
         activeButtons.Add(newButton);
@@ -71,7 +71,7 @@ public class DialogueUI : MonoBehaviour
 
     private void OnChoiceSelected(int index)
     {
-        // ‡∏™‡πà‡∏á index ‡∏Ç‡∏≠‡∏á‡∏ï‡∏±‡∏ß‡πÄ‡∏•‡∏∑‡∏≠‡∏Å‡∏ó‡∏µ‡πà‡∏ú‡∏π‡πâ‡πÄ‡∏•‡πà‡∏ô‡πÄ‡∏•‡∏∑‡∏≠‡∏Å‡∏Å‡∏•‡∏±‡∏ö‡πÑ‡∏õ‡πÉ‡∏´‡πâ DialogueManager ‡∏à‡∏±‡∏î‡∏Å‡∏≤‡∏£
+        //  Ëß index ¢Õßµ—«‡≈◊Õ°∑’ËºŸÈ‡≈Ëπ‡≈◊Õ°°≈—∫‰ª„ÀÈ DialogueManager ®—¥°“√
         InterractNpcSequen.SelectChoice(index);
     }
     public void ShowCloseButtonDialog() {
